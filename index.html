@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 仙侠字体: Noto Serif SC(衬线/书法感) + Noto Sans SC(UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+    <!-- 移动端:禁止缩放、全屏适配、刘海屏安全区 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0c12" />
+    <!-- PWA: 支持 iPhone 添加到主屏幕 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="\u4ed9\u9014" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <title>\u4ed9\u9014\u00b7\u722c\u884c\u8005</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #0a0c12;
+        /* \u963b\u6b62\u79fb\u52a8\u7aef\u957f\u6309\u9009\u4e2d/\u8c03\u51fa\u83dc\u5355 */
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+        /* iOS: \u963b\u6b62\u6a61\u76ae\u7b4b\u6eda\u52a8/\u4e0b\u62c9\u5237\u65b0 */
+        overscroll-behavior: none;
+        -webkit-overflow-scrolling: touch;
+        touch-action: none;
+        /* iPhone \u5218\u6d77\u5c4f\u5b89\u5168\u533a */
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      }
+      #game-container {
+        width: 100vw;
+        height: 100vh;
+      }
+      /* Phase 4: HTML/CSS 覆盖 UI 层,浮在 Canvas 之上 */
+      #ui-overlay {
+        position: fixed;
+        inset: 0;
+        pointer-events: none; /* 子元素按需单独开启,避免遮挡游戏交互 */
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Phaser Canvas 挂载点 -->
+    <div id="game-container"></div>
+    <!-- Phase 4 复杂系统 UI(卡组/面板)由 DOMOverlay.ts 注入此处 -->
+    <div id="ui-overlay"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

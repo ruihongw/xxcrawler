@@ -17,6 +17,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="\u4ed9\u9014" />
+    <!-- \u5f3a\u5236\u6a2a\u5c4f\u663e\u793a -->
+    <meta name="screen-orientation" content="landscape" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <title>\u4ed9\u9014\u00b7\u722c\u884c\u8005</title>
     <style>
@@ -35,26 +37,63 @@
         overscroll-behavior: none;
         -webkit-overflow-scrolling: touch;
         touch-action: none;
-        /* iPhone \u5218\u6d77\u5c4f\u5b89\u5168\u533a */
-        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
       }
       #game-container {
-        width: 100vw;
-        height: 100vh;
+        width: 100dvw;
+        height: 100dvh;
       }
       /* Phase 4: HTML/CSS 覆盖 UI 层,浮在 Canvas 之上 */
       #ui-overlay {
         position: fixed;
         inset: 0;
-        pointer-events: none; /* 子元素按需单独开启,避免遮挡游戏交互 */
+        pointer-events: none;
         z-index: 10;
+      }
+      /* \u7ad6\u5c4f\u63d0\u793a\u65cb\u8f6c\u8bbe\u5907 */
+      #rotate-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #0a0c12;
+        z-index: 9999;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        font-family: "Noto Serif SC", serif;
+      }
+      #rotate-overlay .icon {
+        font-size: 64px;
+        animation: rotateHint 2s ease-in-out infinite;
+      }
+      #rotate-overlay .title {
+        color: #c9a84c;
+        font-size: 22px;
+        font-weight: bold;
+      }
+      #rotate-overlay .sub {
+        color: #8899aa;
+        font-size: 14px;
+      }
+      @keyframes rotateHint {
+        0%, 100% { transform: rotate(0deg); }
+        50% { transform: rotate(90deg); }
+      }
+      @media (orientation: portrait) and (max-width: 900px) {
+        #rotate-overlay { display: flex; }
+        #game-container { visibility: hidden; }
       }
     </style>
   </head>
   <body>
-    <!-- Phaser Canvas 挂载点 -->
+    <!-- Phaser Canvas \u6302\u8f7d\u70b9 -->
     <div id="game-container"></div>
-    <!-- Phase 4 复杂系统 UI(卡组/面板)由 DOMOverlay.ts 注入此处 -->
+    <!-- \u7ad6\u5c4f\u65cb\u8f6c\u63d0\u793a -->
+    <div id="rotate-overlay">
+      <div class="icon">\uD83D\uDCF1</div>
+      <div class="title">\u8BF7\u6a2a\u5c4f\u6E38\u73A9</div>
+      <div class="sub">\u65CB\u8F6C\u8BBE\u5907\u81F3\u6A2A\u5C4F\u6A21\u5F0F</div>
+    </div>
     <div id="ui-overlay"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

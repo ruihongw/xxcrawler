@@ -33,3 +33,13 @@ document.addEventListener('touchend', (e: TouchEvent) => {
   if (now - lastTouchEnd <= 300) e.preventDefault();
   lastTouchEnd = now;
 }, { passive: false });
+
+// 4. 尝试锁定横屏方向(Android Chrome 支持, iOS Safari 会静默失败)
+const tryLockLandscape = (): void => {
+  if (screen.orientation && 'lock' in screen.orientation) {
+    (screen.orientation as unknown as { lock: (o: string) => Promise<void> })
+      .lock('landscape')
+      .catch(() => { /* iOS Safari 不支持,忽略 */ });
+  }
+};
+document.addEventListener('touchstart', tryLockLandscape, { once: true, passive: true });
